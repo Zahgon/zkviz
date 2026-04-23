@@ -26,7 +26,7 @@ class NetworkPlotly:
             The text label for each node, typically the zettel title.
 
         """
-        self.graph.add_node(node_id, title=title)
+        pass
 
     def add_edge(self, source, target):
         """
@@ -40,7 +40,7 @@ class NetworkPlotly:
             The ID of the target (cited) zettel.
 
         """
-        self.graph.add_edge(source, target)
+        pass
 
     def build_plotly_figure(self, pos=None):
         """
@@ -59,88 +59,7 @@ class NetworkPlotly:
         fig : plotly Figure
 
         """
-
-        if pos is None:
-            # The kamada kawai layout produces a really nice graph but it's
-            # a O(N^2) algorithm. It seems only reasonable to draw the graph
-            # with fewer than ~1000 nodes.
-            if len(self.graph) < 1000:
-                pos = nx.layout.kamada_kawai_layout(self.graph)
-            else:
-                pos = nx.layout.random_layout(self.graph)
-
-        # Create scatter plot of the position of all notes
-        node_trace = go.Scatter(
-            x=[],
-            y=[],
-            text=[],
-            mode="markers",
-            hoverinfo="text",
-            marker=dict(
-                showscale=True,
-                # colorscale options
-                #'Greys' | 'YlGnBu' | 'Greens' | 'YlOrRd' | 'Bluered' | 'RdBu' |
-                #'Reds' | 'Blues' | 'Picnic' | 'Rainbow' | 'Portland' | 'Jet' |
-                #'Hot' | 'Blackbody' | 'Earth' | 'Electric' | 'Viridis' |
-                colorscale="YlGnBu",
-                reversescale=True,
-                color=[],
-                size=10,
-                colorbar=dict(
-                    thickness=15, title="Centrality", xanchor="left", titleside="right"
-                ),
-                line=dict(width=2),
-            ),
-        )
-
-        for node in self.graph.nodes():
-            x, y = pos[node]
-            text = "<br>".join([node, self.graph.nodes[node].get("title", "")])
-            node_trace["x"] += tuple([x])
-            node_trace["y"] += tuple([y])
-            node_trace["text"] += tuple([text])
-
-        # Color nodes based on the centrality
-        for node, centrality in nx.degree_centrality(self.graph).items():
-            node_trace["marker"]["color"] += tuple([centrality])
-
-        # Draw the edges as annotations because it's only sane way to draw arrows.
-        edges = []
-        for from_node, to_node in self.graph.edges():
-            edges.append(
-                dict(
-                    # Tail coordinates
-                    ax=pos[from_node][0],
-                    ay=pos[from_node][1],
-                    axref="x",
-                    ayref="y",
-                    # Head coordinates
-                    x=pos[to_node][0],
-                    y=pos[to_node][1],
-                    xref="x",
-                    yref="y",
-                    # Aesthetics
-                    arrowwidth=2,
-                    arrowcolor="#666",
-                    arrowhead=2,
-                    # Have the head stop short 5 px for the center point,
-                    # i.e., depends on the node marker size.
-                    standoff=5,
-                )
-            )
-
-        fig = go.Figure(
-            data=[node_trace],
-            layout=go.Layout(
-                showlegend=False,
-                hovermode="closest",
-                margin=dict(b=20, l=5, r=5, t=40),
-                annotations=edges,
-                xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-                yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-            ),
-        )
-        return fig
+        pass
 
     def render(self, output, view=True):
         """
@@ -155,7 +74,4 @@ class NetworkPlotly:
             True.
 
         """
-        fig = self.build_plotly_figure()
-        if not output.endswith(".html"):
-            output += ".html"
-        fig.write_html(output, auto_open=view)
+        pass

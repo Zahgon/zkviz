@@ -35,7 +35,7 @@ class NetworkGraphviz:
             The text width, in characters.
 
         """
-        return fill(text, width)
+        pass
 
     def add_node(self, node_id, title):
         """
@@ -49,13 +49,7 @@ class NetworkGraphviz:
             The text label for each node, typically the zettel title.
 
         """
-        if self.shape == "plaintext":
-            label = self.wrap_title("{} {}".format(node_id, title)).strip()
-        elif self.shape == "record":
-            # Wrap in {} so the elements are stacked vertically
-            label = "{" + "|".join([node_id, self.wrap_title(title)]) + "}"
-
-        self.graph.node(node_id, label, shape=self.shape)
+        pass
 
     def add_edge(self, source, target):
         """
@@ -69,7 +63,7 @@ class NetworkGraphviz:
             The ID of the target (cited) zettel.
 
         """
-        self.graph.edge(source, target)
+        pass
 
     def render(self, output, view=True):
         """
@@ -83,4 +77,4 @@ class NetworkGraphviz:
             Show the network using the default PDF viewer. Default is True.
 
         """
-        self.graph.render(output, view=view)
+        pass
